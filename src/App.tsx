@@ -88,10 +88,10 @@ const PROJECTS: Project[] = [
     title: 'Design and Energy Analysis of a Micro-Hydro Power System Using Residential Rainwater Storage',
     accent: 'signal',
     rows: [
-      { label: 'Problem:', text: 'I explored the feasibility of generating off-grid electricity from harvested rainwater in areas with limited power infrastructure which is a common concern in many parts of West Africa.' },
+      { label: 'Problem:', text: 'Power outatages are very common in Ghana even in urban areas. I explored the feasibility of generating off-grid electricity from harvested rainwater to provide appreciable amount of power for residential use.' },
       { label: 'Approach:', text: 'I designed a micro-hydro system using a 15.4 m elevation head from a rooftop storage tank. I evaluated impulse and reaction turbine types against the available head and flow conditions and selected a Pelton wheel for its high efficiency. The work involved flow rate calculations, penstock sizing, mechanical component specification and electrical energy output analysis.' },
       { label: 'Result:', text: 'The system achieved a calculated power output of 16.33 kW, demonstrating the technical feasibility of the concept at a residential scale.' },
-      { label: 'What I learned:', text: 'This project required me to combine knowledge from fluid mechanics, thermodynamics, machine design and electrical engineering into a single feasible design. I developed a lot of research skills when I undertook this project.' },
+      { label: 'What I learned:', text: 'This project required me to combine knowledge from fluid mechanics, thermodynamics, machine design and electrical engineering into a single feasible design. I developed a lot of research skills when I undertook this project. These skills will be valuable in my future academic and professional work.' },
     ],
     tags: ['Fluid Mechanics', 'Turbine Design', 'Mechanical Sizing', 'Energy Analysis'],
   },
@@ -103,7 +103,7 @@ const PROJECTS: Project[] = [
     link: 'https://github.com/clementasare/clemvis',
     rows: [
       { label: 'Problem:', text: 'Real-time motion detection systems often produce false detections due to environmental changes and transient motion, making reliable object detection and tracking challenging.' },
-      { label: 'Approach:', text: 'I Developed a real-time computer vision system using Python and OpenCV, integrating adaptive background subtraction, object tracking, motion filtering and direction estimation to detect meaningful movement. The project runs in real time on a standard webcamera.' },
+      { label: 'Approach:', text: 'I Developed a real-time computer vision system using Python and OpenCV, integrating adaptive background subtraction, object tracking, motion filtering, direction estimation and snapshots cooldown to detect and record meaningful movement. The project runs in real time on a standard webcamera.' },
       { label: 'Significance:', text: 'This was my first practical experience with computer vision and image processing. I gained practical experience in visual sensing, motion tracking and real-time processing, strengthening my interest in computer vision for robotics and autonomous systems.' },
     ],
     tags: ['Python', 'OpenCV', 'NumPy', 'Computer Vision', 'Motion Tracking', 'Real-Time Processing'],
@@ -375,7 +375,7 @@ function Navbar() {
 function Portrait() {
   const [imgError, setImgError] = useState(false);
   return (
-    <div className="relative border border-steel-700/80 bg-steel-900/60 p-3">
+    <div className="group relative border border-steel-700/80 bg-steel-900/60 p-3">
       <Corners />
       <div className="relative overflow-hidden">
         {imgError ? (
@@ -386,10 +386,11 @@ function Portrait() {
           <img
             src="portrait.jpg"
             alt="Portrait of Clement Asare"
-            className="aspect-square w-full object-cover object-top"
+            className="aspect-square w-full object-cover object-[50%_70%] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
             onError={() => setImgError(true)}
           />
         )}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-steel-950/30 via-transparent to-steel-950/10" />
         <div className="scan" aria-hidden="true" />
       </div>
       <div className="mt-3 divide-y divide-steel-800/70 border border-steel-800 bg-steel-950/60 font-mono text-[11px]">
@@ -426,7 +427,7 @@ function Hero() {
               Graduate Applicant in Robotics &amp; Mechatronics
             </p>
             <p className="hero-in mt-6 max-w-xl text-base leading-relaxed text-steel-400 md:text-[17px]" style={{ animationDelay: '270ms' }}>
-              Mechanical engineer with industrial experience in mining equipment maintenance and with fundamental and practical knowledge in computer vision, agentic AI, embedded systems and robotics programming. Preparing for graduate study in mechatronics or robotics.
+              Mechanical engineer with industrial experience in mining equipment maintenance and with fundamental and practical knowledge in computer vision, agentic AI, embedded systems and computer programming. Preparing for graduate study in mechatronics or robotics.
             </p>
             <div className="hero-in mt-9 flex flex-wrap items-center gap-3" style={{ animationDelay: '360ms' }}>
               <a
@@ -513,10 +514,10 @@ function About() {
               <strong className="font-medium text-steel-100">Metso Ghana Ltd</strong> as a national service personnel where I assisted in the maintenance of mining equipment including crushers, pumps and industrial filters. I now work with Metso as an Applications Engineer suppporting mining operations across West Africa. My role involes selecting and sizing slurry pumps, troubleshooting slurry pumps, installing condition monitoring systems and writing technical reports. This experience has given me a grounded understanding of how large mechanical systems operate, how they may fail and get maintained in demanding environments.
             </p>
             <p>
-              When I am home, I spend most of my spare time developing skills in programming, robotics, electronics and AI. I gain these skills through projects and taking online certificate courses. I have built a computer vision system for motion tacking and detection using OpenCV. This direction I have taken is intentional, I want to work at the intersection of mechanical engineering, control systems, and machine intelligence.
+              When I am home, I spend most of my spare time developing skills in programming, robotics, electronics and AI. I gain these skills through projects and taking online certificate courses. I have built several projets which includes computer vision system for motion tracking and detection, PID motor speed controller and hospital delivery robot simulator. This direction I have taken is intentional, it has prepared me for graduate studies in robotics or mechatronics.
             </p>
             <p>
-              I am now seeking a Master's degree in Mechatronics or Robotics to bring these experiences together and develop the expertise to contribute to research and engineering work in automation, robotics and intelligent system design.
+              I am therefore seeking a Master's degree in Mechatronics or Robotics to bring these experiences together and develop the expertise to contribute to research and engineering work in automation, robotics and intelligent system design.
             </p>
           </div>
         </Reveal>
@@ -596,14 +597,18 @@ function Projects() {
                   <div className="flex flex-col gap-5 border-b border-steel-800 p-6 lg:border-b-0 lg:border-r lg:p-7">
                     <span className="ghost font-display text-5xl font-bold leading-none">{p.index}</span>
                     <p className={`font-mono text-[11px] uppercase tracking-[0.2em] ${a.text}`}>{p.kind}</p>
-                    {p.link && (
+                      {p.link && (
                       <a
                         href={p.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex w-fit items-center gap-2 border border-steel-700 px-3 py-2 font-mono text-xs text-steel-200 transition-colors hover:border-signal-500/60 hover:text-signal-300"
+                        className="group/link inline-flex w-fit items-center gap-2 border border-signal-500/60 bg-signal-500/10 px-3 py-2 font-mono text-xs font-semibold text-signal-400 transition-all duration-300 hover:border-signal-500 hover:bg-signal-500 hover:text-steel-950 hover:shadow-[0_0_24px_-6px_rgba(255,178,36,0.6)]"
                       >
-                        View Source Code on GitHub <span aria-hidden="true">↗</span>
+                        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+                        </svg>
+                        View Source Code on GitHub
+                        <span aria-hidden="true" className="transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5">↗</span>
                       </a>
                     )}
                     <div className="flex flex-wrap gap-1.5">
@@ -741,7 +746,7 @@ function Community() {
     {
       title: 'Project Member — Enactus Ghana (UMaT Chapter)',
       period: '2022 – 2023',
-      text: 'I worked with other students to design community development projects, including a water purification system for Aboso mining community in Tarkwa-Ghana. The project aimed to make locally available water safe for consumption, addressing a real public health concern in the community.',
+      text: 'I worked with other students to design community development projects, including a water purification system for Aboso mining community in Tarkwa-Ghana. The project aimed to make community available water safe for consumption, addressing a real public health concern in the community.',
     },
     {
       title: 'Electoral Commissioner — Faculty of Engineering Students Association, UMaT',
