@@ -88,7 +88,7 @@ const PROJECTS: Project[] = [
     title: 'Design and Energy Analysis of a Micro-Hydro Power System Using Residential Rainwater Storage',
     accent: 'signal',
     rows: [
-      { label: 'Problem:', text: 'Power outatages are very common in Ghana even in urban areas. I explored the feasibility of generating off-grid electricity from harvested rainwater to provide appreciable amount of power for residential use.' },
+      { label: 'Problem:', text: 'Power outatages are very common in Ghana even in urban areas. I explored the feasibility of generating off-grid electricity from harvested rainwater to provide appreciable amount of power for residential use during power outages.' },
       { label: 'Approach:', text: 'I designed a micro-hydro system using a 15.4 m elevation head from a rooftop storage tank. I evaluated impulse and reaction turbine types against the available head and flow conditions and selected a Pelton wheel for its high efficiency. The work involved flow rate calculations, penstock sizing, mechanical component specification and electrical energy output analysis.' },
       { label: 'Result:', text: 'The system achieved a calculated power output of 16.33 kW, demonstrating the technical feasibility of the concept at a residential scale.' },
       { label: 'What I learned:', text: 'This project required me to combine knowledge from fluid mechanics, thermodynamics, machine design and electrical engineering into a single feasible design. I developed a lot of research skills when I undertook this project. These skills will be valuable in my future academic and professional work.' },
@@ -138,7 +138,7 @@ const PROJECTS: Project[] = [
 
 const POSITIONS = [
   {
-    role: 'Applications Engineer (Trainee)',
+    role: 'Applications Engineer (Graduate Trainee)',
     org: 'Metso Ghana Ltd',
     period: 'Dec 2024 – Present',
     items: [
@@ -511,7 +511,7 @@ function About() {
             </p>
             <p>
               After graduating, I joined{' '}
-              <strong className="font-medium text-steel-100">Metso Ghana Ltd</strong> as a national service personnel where I assisted in the maintenance of mining equipment including crushers, pumps and industrial filters. I now work with Metso as an Applications Engineer suppporting mining operations across West Africa. My role involes selecting and sizing slurry pumps, troubleshooting slurry pumps, installing condition monitoring systems and writing technical reports. This experience has given me a grounded understanding of how large mechanical systems operate, how they may fail and get maintained in demanding environments.
+              <strong className="font-medium text-steel-100">Metso Ghana Ltd</strong> as a national service personnel where I assisted in the maintenance of mining equipment including crushers, slurry pumps and industrial filters. I now work with Metso as an Applications Engineer suppporting mining operations across West Africa. My role involes selecting and sizing slurry pumps, troubleshooting slurry pumps, installing condition monitoring systems and writing technical reports. This experience has given me a grounded understanding of how large mechanical systems operate, how they may fail and get maintained in demanding environments.
             </p>
             <p>
               When I am home, I spend most of my spare time developing skills in programming, robotics, electronics and AI. I gain these skills through projects and taking online certificate courses. I have built several projets which includes computer vision system for motion tracking and detection, PID motor speed controller and hospital delivery robot simulator. This direction I have taken is intentional, it has prepared me for graduate studies in robotics or mechatronics.
